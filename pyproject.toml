@@ -1,0 +1,68 @@
+[project]
+name = "django-blog-api"
+version = "0.1.0"
+description = "Async REST API for a blog platform (Django + adrf + DRF, OAuth via Google/GitHub)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=5.2,<6.0",
+    "djangorestframework>=3.17",
+    "adrf>=0.1.12",
+    "django-allauth>=65.18",
+    "djangorestframework-simplejwt>=5.5",
+    "drf-spectacular[sidecar]>=0.29",
+    "django-filter>=25.2",
+    "django-environ>=0.12",
+    "psycopg[binary]>=3.3",
+    "PyJWT[crypto]>=2.9",
+    "requests>=2.32",
+    "gunicorn>=23.0",
+    "uvicorn[standard]>=0.34",
+    "uvicorn-worker>=0.4.0",
+    "djangorestframework-stubs>=3.17.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.15",
+    "pre-commit>=4.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src"]
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "DJ",   # flake8-django
+    "C4",   # flake8-comprehensions
+    "SIM",  # flake8-simplify
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "RUF012",  # mutable class attrs (DRF declares list[...] class attrs everywhere)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py", "tests.py"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["src/apps"]
+omit = ["*/migrations/*", "*/tests/*"]

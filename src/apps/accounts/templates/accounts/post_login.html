@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signed in</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; }
+    pre { background: #f4f4f5; padding: 1rem; border-radius: 8px; overflow: auto; }
+    code { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>You're signed in</h1>
+  <p>Use the access token as <code>Authorization: Bearer &lt;access&gt;</code>:</p>
+  <pre id="out">Requesting token…</pre>
+  {% csrf_token %}
+  <script>
+    function getCookie(name) {
+      const m = document.cookie.match("(^|;)\\s*" + name + "\\s*=\\s*([^;]+)");
+      return m ? m.pop() : "";
+    }
+    fetch("{% url 'accounts:jwt-from-session' %}", {
+      method: "POST",
+      headers: { "X-CSRFToken": getCookie("csrftoken") },
+      credentials: "same-origin",
+    })
+      .then((r) => r.json())
+      .then((d) => { document.getElementById("out").textContent = JSON.stringify(d, null, 2); })
+      .catch((e) => { document.getElementById("out").textContent = "Error: " + e; });
+  </script>
+</body>
+</html>

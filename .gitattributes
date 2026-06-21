@@ -1,0 +1,13 @@
+# Normalize line endings to LF on checkout across all platforms, so shell
+# scripts and config consumed inside Linux containers never get CRLF.
+* text=auto eol=lf
+
+# Explicitly keep these LF (executed/parsed inside containers).
+*.sh text eol=lf
+*.conf text eol=lf
+Dockerfile text eol=lf
+
+# Binary assets.
+*.png binary
+*.jpg binary
+*.ico binary

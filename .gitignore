@@ -1,0 +1,38 @@
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtualenv
+.venv/
+venv/
+
+# Django
+*.log
+/staticfiles/
+/media/
+db.sqlite3
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# OpenAPI artifacts
+/schema.yaml
+/schema.yml
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
